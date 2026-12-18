@@ -160,3 +160,19 @@ from 0.433 at the threshold 0.5 to 0.628 at 0.70.
 Each per-seed JSON file holds the confusion matrix and the metrics of the validation pass and of the three C-NMC
 conditions (`in_domain_val`, `cnmc_no_norm`, `cnmc_macenko`, `cnmc_reinhard`), the calibrated variants, the
 `domain_shift_gap`, the TTA setting, the seed and the path of the evaluated checkpoint on the original machine.
+
+## 11. Differences from the paper
+
+The numbers in this repository come from the code in `src/` as released here, and the result files are the record of what
+was run. In the points below, the code or the data differ from the way the paper describes them.
+
+| Topic | Paper | Code and data | Details |
+| --- | --- | --- | --- |
+| ALL-IDB crops | About 760 crops, split 556 / 204 (Section II-A, Table I) | 826 training and 204 validation crops, 1,030 in total. The validation count agrees | [METHODS 1.1](METHODS.md#11-training-and-validation-all-idb-italy) |
+| FocusAugMix | Content of x_b is pasted into the low-saliency superpixels of x_a, which preserves its salient regions (Section II-D, Fig. 2) | SLIC runs on x_a and the saliency map on x_b. The superpixels with the highest mean saliency of x_b are replaced by the pixels of x_b | [METHODS 3.4](METHODS.md#34-focusaugmix) |
+| Attention block | Inserted before the head (Section II-C) | In the `_mha` experiments and `focusmix_cam` it follows backbone stage 2 (384 channels, 14 × 14), and the last stage comes after it. The headline models have no attention block | [METHODS 2](METHODS.md#2-models) |
+| Stain augmentation | ReinhardJitter is added to FocusAugMix (Section II-D). The geometric augmentation is not described | The `focusmix_stain*` experiments also use rotation up to 180° instead of 20° and a random perspective transform, so `focusmix` against `focusmix_stain` changes more than the stain jitter | [METHODS 3.2](METHODS.md#32-robust-pipeline-use_robust_augtrue) |
+| Training length | 30 epochs, best checkpoint by validation macro-F1 (Section II-H, Table II). Early stopping is not mentioned | Early stopping on the validation loss with patience 10. Validation macro-F1 reaches 1.000 within a few epochs and a tie does not replace the saved checkpoint, so the evaluated checkpoints come from epoch index 1 to 12 | [METHODS 4](METHODS.md#4-loss-and-optimization) |
+
+Section 7 also notes that the proposed configuration with seed 42 scores 0.635 in the single-seed ablation and 0.433 in
+the three-seed comparison.

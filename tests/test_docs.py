@@ -8,6 +8,10 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", *sorted((ROOT / "docs").glob("*.md"))]
+GITHUB = ROOT / ".github"
+TEMPLATES = [*sorted((GITHUB / "ISSUE_TEMPLATE").glob("*.yml")), GITHUB / "PULL_REQUEST_TEMPLATE.md"]
+CITATION = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+REPOSITORY = re.search(r'^repository-code: "([^"]+)"', CITATION, re.M).group(1)
 HEADLINE = [("coatnet", "coatnet_0"), ("multiseed", "no_mix"), ("multiseed", "focusmix_stain")]
 MARKDOWN_LINK = re.compile(r"\]\(([^)\s]+)\)")
 HTML_SOURCE = re.compile(r'(?:src|srcset)="([^"]+)"')
@@ -40,6 +44,17 @@ def test_banner_description_quotes_the_means() -> None:
     for folder, exp in HEADLINE:
         agg = json.loads((ROOT / "results" / folder / "aggregate.json").read_text(encoding="utf-8"))[exp]
         assert f"{agg['cnmc_no_norm']['f1_macro_mean']:.4f}" in alt
+
+
+@pytest.mark.parametrize("template", TEMPLATES, ids=lambda p: p.name)
+def test_template_links_are_absolute_and_point_to_existing_files(template: Path) -> None:
+    """Relative links in issue forms did not resolve on GitHub, so the templates link by absolute URL."""
+    targets = MARKDOWN_LINK.findall(template.read_text(encoding="utf-8"))
+    blob = f"{REPOSITORY}/blob/main/"
+    relative = [t for t in targets if not t.startswith(("https://", "http://", "#"))]
+    files = [t.removeprefix(blob).partition("#")[0] for t in targets if t.startswith(blob)]
+    assert not relative
+    assert all((ROOT / name).exists() for name in files)
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.relative_to(ROOT).as_posix())

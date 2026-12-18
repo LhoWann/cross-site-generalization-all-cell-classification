@@ -52,7 +52,8 @@ The matrices are the mean over the three seeds. The panel titled "FocusAugMix (O
 which is trained with stain augmentation.
 
 Per-seed values, the tests of significance, test-time normalization, TTA, model size and the single-seed ablation are in
-[docs/RESULTS.md](docs/RESULTS.md).
+[docs/RESULTS.md](docs/RESULTS.md). The same page lists
+[where the code differs from the paper's description](docs/RESULTS.md#11-differences-from-the-paper).
 
 ## Quick start
 

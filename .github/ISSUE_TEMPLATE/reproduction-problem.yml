@@ -5,9 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please read the troubleshooting table in [docs/REPRODUCING.md](../blob/main/docs/REPRODUCING.md) first. Retrained
-        macro-F1 on C-NMC varies a lot between runs, so a difference of a few points is expected. Please do not attach
-        dataset images or model weights.
+        Please read the troubleshooting table in
+        [docs/REPRODUCING.md](https://github.com/LhoWann/cross-site-generalization-all-cell-classification/blob/main/docs/REPRODUCING.md)
+        first. Retrained macro-F1 on C-NMC varies a lot between runs, so a difference of a few points is expected.
+        Please do not attach dataset images or model weights.
   - type: textarea
     id: command
     attributes:
