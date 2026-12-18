@@ -1,0 +1,22 @@
+# Versions on which the test suite passed: Windows 11, Python 3.11.9, CPU only.
+# Only the packages listed here are pinned; their own dependencies were whatever pip resolved at the time.
+# Install with: pip install -r requirements-tested.txt
+torch==2.16.0
+torchvision==0.29.2
+lightning==2.6.6
+torchmetrics==1.9.0
+timm==1.0.32
+
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+scikit-image==0.26.0
+opencv-python==5.1.0.95
+Pillow==13.0.0
+
+matplotlib==3.11.2
+tqdm==4.70.2
+rich==15.0.0
+
+pytest==9.2.0
+ruff==0.17.6  # the lint rules in pyproject.toml were checked against this version

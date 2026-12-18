@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code or the result files, please cite the paper below."
+title: "Code and experiment artifacts for: Improving Cross-Site Generalization of ALL Cell Classification Using ConvNeXt V2 with Train-Time Stain Augmentation"
+type: software
+license: MIT
+repository-code: "https://github.com/LhoWann/cross-site-generalization-all-cell-classification"
+keywords:
+  - acute lymphoblastic leukemia
+  - blood cell classification
+  - domain generalization
+  - stain augmentation
+  - ConvNeXt V2
+authors:
+  - given-names: Sulthan
+    family-names: Rafif
+    affiliation: "Data Science Study Program, Telkom University, Surabaya Campus"
+  - given-names: Faisal Zaidan
+    family-names: Pradana
+    affiliation: "Data Science Study Program, Telkom University, Surabaya Campus"
+  - given-names: Muhammad
+    family-names: Ridwan
+    affiliation: "Data Science Study Program, Telkom University, Surabaya Campus"
+  - given-names: Khalid
+    family-names: Muhammad
+    affiliation: "Data Science Study Program, Telkom University, Surabaya Campus"
+  - given-names: Rafif
+    family-names: Fikri
+    affiliation: "Data Science Study Program, Telkom University, Surabaya Campus"
+preferred-citation:
+  type: conference-paper
+  title: "Improving Cross-Site Generalization of ALL Cell Classification Using ConvNeXt V2 with Train-Time Stain Augmentation"
+  collection-title: "Proceedings of the 2026 IEEE International Biomedical Instrumentation and Technology Conference (IBITeC)"
+  year: 2026
+  status: in-press
+  authors:
+    - given-names: Sulthan
+      family-names: Rafif
+    - given-names: Faisal Zaidan
+      family-names: Pradana
+    - given-names: Muhammad
+      family-names: Ridwan
+    - given-names: Khalid
+      family-names: Muhammad
+    - given-names: Rafif
+      family-names: Fikri

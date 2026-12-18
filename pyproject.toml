@@ -1,0 +1,24 @@
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+# New files end without a trailing newline.
+ignore = ["W292"]
+
+[tool.ruff.lint.per-file-ignores]
+# The research code in src/ is kept exactly as it was run for the paper. These are its style findings: imports after
+# statements, long lines, semicolons, lambda assignments, old typing syntax, unsorted imports and a few loop idioms.
+"src/*" = [
+    "E402", "E501", "E702", "E731", "I001", "UP006", "UP015", "UP035", "UP037", "UP045", "B007", "B028", "B905",
+]
+# An unused import, and a helper that reads `model`, which the same function deletes only after its last call. Ruff
+# reports the helper's use of the name; nothing fails at run time.
+"src/lightning_model.py" = ["F401"]
+"src/evaluate_external.py" = ["F821"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,32 @@
+name: Problem reproducing a result
+description: A command fails, or your numbers differ from the ones in the paper or in results/.
+labels: [reproduction]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the troubleshooting table in [docs/REPRODUCING.md](../blob/main/docs/REPRODUCING.md) first. Retrained
+        macro-F1 on C-NMC varies a lot between runs, so a difference of a few points is expected. Please do not attach
+        dataset images or model weights.
+  - type: textarea
+    id: command
+    attributes:
+      label: What did you run?
+      description: The exact commands, with the folders that hold the data.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened?
+      description: Paste the error message, or your numbers next to the committed ones.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python, PyTorch, Lightning and timm versions, and the GPU if you used one.
+    validations:
+      required: true
